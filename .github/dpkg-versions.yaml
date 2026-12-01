@@ -7,7 +7,7 @@ camptocamp/mapfish_print:latest:
   ubuntu_22_04/binutils-common: 2.38-4ubuntu2.14
   ubuntu_22_04/binutils-x86-64-linux-gnu: 2.38-4ubuntu2.14
   ubuntu_22_04/bsdutils: 1:2.37.2-4ubuntu3.6
-  ubuntu_22_04/ca-certificates: 20260816ubuntu0.22.04.2
+  ubuntu_22_04/ca-certificates: 20261130ubuntu0.22.04.1
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
   ubuntu_22_04/curl: 7.81.0-1ubuntu1.30
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
@@ -61,7 +61,7 @@ camptocamp/mapfish_print:latest:
   ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.30
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdebconfclient0: 0.261ubuntu1
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.10
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.11
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.1
   ubuntu_22_04/libffi8: 3.4.2-4
   ubuntu_22_04/libfontconfig1: 2.13.1-4.2ubuntu5
@@ -101,8 +101,8 @@ camptocamp/mapfish_print:latest:
   ubuntu_22_04/libpsl5: 0.21.0-1.2build2
   ubuntu_22_04/libreadline8: 8.1.2-1
   ubuntu_22_04/librtmp1: 2.4+20151223.gitfa8646d.1-2build4
-  ubuntu_22_04/libsasl2-2: 2.1.27+dfsg2-3ubuntu1.2
-  ubuntu_22_04/libsasl2-modules-db: 2.1.27+dfsg2-3ubuntu1.2
+  ubuntu_22_04/libsasl2-2: 2.1.27+dfsg2-3ubuntu1.3
+  ubuntu_22_04/libsasl2-modules-db: 2.1.27+dfsg2-3ubuntu1.3
   ubuntu_22_04/libseccomp2: 2.5.3-2ubuntu2
   ubuntu_22_04/libselinux1: 3.3-1build2
   ubuntu_22_04/libsemanage-common: 3.3-1build2
