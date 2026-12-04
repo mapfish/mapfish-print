@@ -1,4 +1,4 @@
-c2cciutils[checks]==1.6.23
+c2cciutils[checks]==1.6.25
 security.md==1.0.0
 pre-commit==3.8.0
 cryptography>=44.0.1 # not directly required, pinned by Snyk to avoid a vulnerability
