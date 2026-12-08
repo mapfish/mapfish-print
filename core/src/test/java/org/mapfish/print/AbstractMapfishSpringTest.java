@@ -1,9 +1,11 @@
 package org.mapfish.print;
 
 import org.geotools.referencing.CRS;
+import org.junit.Before;
 import org.junit.runner.RunWith;
 import org.mapfish.print.attribute.map.CenterScaleMapBounds;
 import org.mapfish.print.attribute.map.MapfishMapContext;
+import org.mapfish.print.config.ConfigurationFactory;
 import org.mapfish.print.config.WorkingDirectories;
 import org.mapfish.print.processor.AbstractProcessor;
 import org.mapfish.print.processor.Processor;
@@ -50,6 +52,19 @@ public abstract class AbstractMapfishSpringTest {
     static final Pattern IMPORT_PATTERN = Pattern.compile("@@importFile\\((\\S+)\\)@@");
     @Autowired
     private WorkingDirectories workingDirectories;
+    @Autowired
+    private ConfigurationFactory configurationFactory;
+
+    /**
+     * Some tests disable the configuration validation on the singleton configuration factory bean.
+     * As the application context is cached and shared between the test classes, restore the default
+     * before each test to avoid that a test is executed without validation depending on the test
+     * execution order.
+     */
+    @Before
+    public final void restoreValidation() {
+        this.configurationFactory.setDoValidation(true);
+    }
 
     /**
      * Look on the classpath for the named file.  Will look at the root package and in the same package as
