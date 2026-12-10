@@ -24,7 +24,6 @@ import org.mapfish.print.output.Values;
 import org.mapfish.print.test.util.ImageSimilarity;
 import org.mapfish.print.wrapper.json.PJsonObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.annotation.DirtiesContext;
 
 public class DataSourceProcessorTest extends AbstractMapfishSpringTest {
 
@@ -40,7 +39,6 @@ public class DataSourceProcessorTest extends AbstractMapfishSpringTest {
   }
 
   @Test
-  @DirtiesContext
   public void testValidate() throws Exception {
     final File configFile = getFile("incorrectly-configured-DataSourceProcessor/config.yaml");
     configurationFactory.setDoValidation(false);
