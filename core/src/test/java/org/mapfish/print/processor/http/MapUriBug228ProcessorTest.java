@@ -15,7 +15,6 @@ import org.mapfish.print.output.Values;
 import org.mapfish.print.processor.ProcessorDependencyGraph;
 import org.mapfish.print.processor.ProcessorGraphNode;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ContextConfiguration;
 
 import java.util.List;
@@ -42,7 +41,6 @@ public class MapUriBug228ProcessorTest extends AbstractMapfishSpringTest {
     }
 
     @Test
-    @DirtiesContext
     public void bug228FixMapUri() throws Exception {
         this.configurationFactory.setDoValidation(false);
         final Configuration config =
