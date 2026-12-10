@@ -91,4 +91,13 @@ public class ConfigurationFactory {
   public final void setDoValidation(final boolean doValidation) {
     this.doValidation = doValidation;
   }
+
+  /**
+   * Whether the Configuration object will be validated after loading.
+   *
+   * @return the current validation value.
+   */
+  public final boolean getDoValidation() {
+    return this.doValidation;
+  }
 }
