@@ -1,12 +1,10 @@
 package org.mapfish.print;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.Assert.assertTrue;
 
 import org.geotools.referencing.CRS;
-// JUnit imports
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.After;
+import org.junit.Before;
 import org.junit.runner.RunWith;
 import org.mapfish.print.attribute.map.CenterScaleMapBounds;
 import org.mapfish.print.attribute.map.MapfishMapContext;
@@ -63,19 +61,19 @@ public abstract class AbstractMapfishSpringTest {
    * Fail fast if a previous test left validation disabled on the shared {@link
    * ConfigurationFactory}.
    */
-  @BeforeEach
+  @Before
   public final void checkConfigurationFactoryValidation() {
     assertTrue(
-        this.sharedConfigurationFactory.getDoValidation(),
         "ConfigurationFactory validation is disabled before the test started: a previous test"
-            + " called setDoValidation(false) without restoring it.");
+            + " called setDoValidation(false) without restoring it.",
+        this.sharedConfigurationFactory.getDoValidation());
   }
 
   /**
    * The Spring context, and so the {@link ConfigurationFactory} singleton, is cached and shared
    * between test classes. Restore the default validation after each test.
    */
-  @AfterEach
+  @After
   public final void resetConfigurationFactoryValidation() {
     this.sharedConfigurationFactory.setDoValidation(true);
   }
