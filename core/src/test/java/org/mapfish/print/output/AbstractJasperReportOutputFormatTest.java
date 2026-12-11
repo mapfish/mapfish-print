@@ -8,7 +8,6 @@ import org.mapfish.print.config.Configuration;
 import org.mapfish.print.config.ConfigurationFactory;
 import org.mapfish.print.wrapper.json.PJsonObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.annotation.DirtiesContext;
 
 import java.io.IOException;
 import java.util.Map;
@@ -37,7 +36,6 @@ public class AbstractJasperReportOutputFormatTest extends AbstractMapfishSpringT
     }
 
     @Test
-    @DirtiesContext
     public void testParameterValidation_WrongType() throws Exception {
         configurationFactory.setDoValidation(false);
         final Configuration config =
@@ -58,7 +56,6 @@ public class AbstractJasperReportOutputFormatTest extends AbstractMapfishSpringT
     }
 
     @Test
-    @DirtiesContext
     public void testParameterValidation_MissingParameter() throws Exception {
         configurationFactory.setDoValidation(false);
         final Configuration config =
@@ -79,7 +76,6 @@ public class AbstractJasperReportOutputFormatTest extends AbstractMapfishSpringT
     }
 
     @Test
-    @DirtiesContext
     public void testFieldValidation_WrongType() throws Exception {
         configurationFactory.setDoValidation(false);
         final Configuration config = configurationFactory.getConfig(getFile(TABLE_BASE_DIR + "config.yaml"));

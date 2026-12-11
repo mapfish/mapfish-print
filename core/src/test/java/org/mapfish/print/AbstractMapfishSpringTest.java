@@ -1,9 +1,14 @@
 package org.mapfish.print;
 
+import static org.junit.Assert.assertTrue;
+
 import org.geotools.referencing.CRS;
+import org.junit.After;
+import org.junit.Before;
 import org.junit.runner.RunWith;
 import org.mapfish.print.attribute.map.CenterScaleMapBounds;
 import org.mapfish.print.attribute.map.MapfishMapContext;
+import org.mapfish.print.config.ConfigurationFactory;
 import org.mapfish.print.config.WorkingDirectories;
 import org.mapfish.print.processor.AbstractProcessor;
 import org.mapfish.print.processor.Processor;
@@ -38,7 +43,7 @@ import java.util.regex.Pattern;
 public abstract class AbstractMapfishSpringTest {
     public static final String DEFAULT_SPRING_XML = "classpath:mapfish-spring-application-context.xml";
     public static final String TEST_SPRING_XML =
-            "classpath:test-http-request-factory-application-context.xml";
+        "classpath:test-http-request-factory-application-context.xml";
     public static final String TEST_SPRING_FONT_XML = "classpath:test-mapfish-spring-custom-fonts.xml";
     public static final String TMP = System.getProperty("java.io.tmpdir");
     // The maximum number of times to retry fetching a resource used in tests
@@ -50,6 +55,28 @@ public abstract class AbstractMapfishSpringTest {
     static final Pattern IMPORT_PATTERN = Pattern.compile("@@importFile\\((\\S+)\\)@@");
     @Autowired
     private WorkingDirectories workingDirectories;
+  @Autowired private ConfigurationFactory sharedConfigurationFactory;
+
+  /**
+   * Fail fast if a previous test left validation disabled on the shared {@link
+   * ConfigurationFactory}.
+   */
+  @Before
+  public final void checkConfigurationFactoryValidation() {
+    assertTrue(
+        "ConfigurationFactory validation is disabled before the test started: a previous test"
+            + " called setDoValidation(false) without restoring it.",
+        this.sharedConfigurationFactory.getDoValidation());
+  }
+
+  /**
+   * The Spring context, and so the {@link ConfigurationFactory} singleton, is cached and shared
+   * between test classes. Restore the default validation after each test.
+   */
+  @After
+  public final void resetConfigurationFactoryValidation() {
+    this.sharedConfigurationFactory.setDoValidation(true);
+  }
 
     /**
      * Look on the classpath for the named file.  Will look at the root package and in the same package as
