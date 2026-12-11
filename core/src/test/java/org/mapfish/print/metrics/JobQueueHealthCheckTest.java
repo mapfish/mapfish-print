@@ -1,9 +1,9 @@
 package org.mapfish.print.metrics;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
 
 import com.codahale.metrics.health.HealthCheck;
@@ -48,12 +48,13 @@ public class JobQueueHealthCheckTest extends AbstractMapfishSpringTest {
     when(jobManager.getLastExecutedJobTimestamp()).thenReturn(new Date(0L));
 
     RuntimeException rte =
-        assertThrowsExactly(
+        assertThrows(
             RuntimeException.class,
             () -> {
               // WHEN
               jobQueueHealthCheck.check();
             });
+    assertEquals(RuntimeException.class, rte.getClass());
 
     assertEquals(
         "None of the print job queued was processed by this server, in the last (seconds): 300",
