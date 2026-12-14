@@ -110,8 +110,6 @@ configurations {
     all*.exclude group: 'commons-logging'
     // Obscure stack trace if we let this dependency: https://stackoverflow.com/a/15808940
     all*.exclude module: 'xercesImpl'
-    // JUnit 5 arrives transitively via groovy-all; the tests run on JUnit 4 only
-    all*.exclude module: 'groovy-test-junit5'
 }
 
 
@@ -159,7 +157,7 @@ dependencies {
     )
     jasper(
             "net.sf.jasperreports:jasperreports:6.20.6",
-            "org.codehaus.groovy:groovy-all:3.0.25",
+            "org.codehaus.groovy:groovy:3.0.25",
             'ar.com.fdvs:DynamicJasper:5.3.9',
             "net.sf.jasperreports:jasperreports-fonts:6.20.6",
             "net.sf.jasperreports:jasperreports-functions:6.20.6",
