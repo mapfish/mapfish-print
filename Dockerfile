@@ -47,3 +47,6 @@ ENV GRADLE_USER_HOME=/home/gradle/
 RUN chmod -R go+rw /home/gradle/
 
 COPY checkstyle_* ./
+
+# Run as the non-root gradle user (uid 1000) by default
+USER 1000

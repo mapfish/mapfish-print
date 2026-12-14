@@ -28,7 +28,8 @@ RUN mkdir -p "${CATALINA_HOME}/extlib/classes/org/mapfish/print" \
   && chmod g+r -R /usr/local/tomcat/conf/ \
   && chmod g+rw /usr/local/tomcat/temp/ /usr/local/tomcat/webapps/ROOT/WEB-INF/lib \
   && chmod g+rw /usr/local/tomcat/webapps/ROOT/WEB-INF/classes /usr/local/tomcat/webapps/ROOT/WEB-INF/classes/*.xml \
-  && adduser www-data root
+  && adduser www-data root \
+  && fc-cache --force
 
 ENV LOG_LEVEL=INFO \
   SPRING_LOG_LEVEL=WARN \
@@ -47,20 +48,29 @@ ENV LOG_LEVEL=INFO \
 
 CMD ["/usr/local/tomcat/bin/docker-start-print"]
 
+# Run as www-data (uid 33) with the root group (gid 0), which owns the writable directories
+USER 33:0
+
 FROM runner AS tester
 
+USER root
 COPY extraConfigFor/acceptanceTests/mapfish-spring-application-context-override.xml /usr/local/tomcat/webapps/ROOT/WEB-INF/classes/
 COPY extraConfigFor/acceptanceTests/mapfish-spring-application-context-override-db.xml /usr/local/tomcat/webapps/ROOT/WEB-INF/classes/
 RUN chmod go+rw /usr/local/tomcat/webapps/ROOT/ \
     /usr/local/tomcat/webapps/ROOT/WEB-INF/ \
     /usr/local/tomcat/webapps/ROOT/WEB-INF/classes/mapfish-spring-application-context-override*.xml
+USER 33:0
 
 FROM runner AS watcher
 
+USER root
 RUN --mount=type=cache,target=/var/cache,sharing=locked \
     --mount=type=cache,target=/root/.cache \
   apt-get update \
   && apt-get install --yes --no-install-recommends python3-pip rsync python3-setuptools \
   && python3 -m pip --no-cache-dir install --break-system-packages inotify
+USER 33:0
 
 FROM runner AS final
+
+USER 33:0
